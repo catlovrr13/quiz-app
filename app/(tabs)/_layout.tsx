@@ -1,35 +1,51 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const items = [
+    {
+        page: "index",
+        label: "Home",
+        icon: "home",
+    },
+    {
+        page: "about",
+        label: "About",
+        icon: "quiz",
+    }
+]
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    return (
+        <Tabs
+        screenOptions ={{
+            tabBarActiveTintColor: "#CD2C58",
+            tabBarInactiveTintColor: "#777",
+            tabBarStyle: {
+                backgroundColor: "#FFF0F5",
+                borderTopLeftRadius: 15,
+                borderTopRightRadius: 15,
+                height: 60,
+                paddingBottom: 5,
+            },
+            headerShown: false,
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+        >
+            {items.map((item, index) => (
+                <Tabs.Screen 
+                key={item.page + index}
+                name={item.page as any}
+                options ={{
+                    tabBarLabel: item.label,
+                    tabBarIcon: ({ color, size }) => (
+                        <MaterialIcons 
+                        name={item.icon as any}
+                        color={color}
+                        size={size}
+                        />
+                    ),
+                }}
+                />
+            ))}
+        </Tabs>
+    );
 }
